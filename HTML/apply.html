@@ -1,1 +1,69 @@
+<!DOCTYPE html>
+<html lang="sq">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apliko për punë | JobFinder</title>
+</head>
+
+<body>
+    <header>
+        <a href="index.html">JobFinder</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Kreu</a></li>
+                <li><a href="jobs.html">Punët</a></li>
+                <li><a href="post-job.html">Posto punë</a></li>
+                <li><a href="apply.html">Apliko</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Apliko për punë</h1>
+        <form>
+            <p></p>
+            <div>
+                <label for="name">Emri dhe mbiemri</label>
+                <input type="text" id="name" name="name" required minlength="3">
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="phone">Telefoni (+383...)</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div>
+                <label for="exp">Përvoja (vite)</label>
+                <input type="number" id="exp" name="exp" min="0" max="40" required>
+            </div>
+            <div>
+                <label for="msg">Letra motivuese (min. 30 karaktere)</label>
+                <textarea id="msg" name="msg" rows="5" required minlength="30"></textarea>
+            </div>
+            <button type="submit">Dërgo aplikimin</button>
+            <p></p>
+        </form>
+
+        <h2>Aplikimet e mia</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pozita</th>
+                    <th>Emri</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JobFinder. Projekt për lëndën Programimi në ueb nga ana e klientit.</p>
+    </footer>
+</body>
+
+</html>

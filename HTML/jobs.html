@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="sq">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Të gjitha punët | JobFinder</title>
+    <link rel="stylesheet" href="../CSS/style.css">
 </head>
+
 <body>
     <header>
         <a href="index.html">JobFinder</a>
+        <button id="menuBtn" type="button">Menu</button>
         <nav>
             <ul>
                 <li><a href="index.html">Kreu</a></li>
-                <li><a href="jobs.html">Punët</a></li>
+                <li><a href="jobs.html" class="active">Punët</a></li>
                 <li><a href="post-job.html">Posto punë</a></li>
                 <li><a href="apply.html">Apliko</a></li>
             </ul>
@@ -20,18 +24,22 @@
 
     <main>
         <h1>Vendet e lira të punës</h1>
-        <form>
+        <form id="filters">
             <div>
                 <label for="fq">Kërko</label>
                 <input type="search" id="fq" placeholder="Pozita ose kompania">
             </div>
             <div>
                 <label for="fcity">Qyteti</label>
-                <select id="fcity"><option value="">Të gjitha</option></select>
+                <select id="fcity">
+                    <option value="">Të gjitha</option>
+                </select>
             </div>
             <div>
                 <label for="fcat">Kategoria</label>
-                <select id="fcat"><option value="">Të gjitha</option></select>
+                <select id="fcat">
+                    <option value="">Të gjitha</option>
+                </select>
             </div>
             <div>
                 <label for="ftype">Kontrata</label>
@@ -43,14 +51,14 @@
                 </select>
             </div>
         </form>
-
-        <p></p>
-
+        <div class="grid"></div>
         <h2>Punët e ruajtura</h2>
+        <div class="grid"></div>
     </main>
 
     <footer>
         <p>&copy; 2026 JobFinder. Të gjitha të drejtat të rezervuara.</p>
     </footer>
 </body>
+
 </html>

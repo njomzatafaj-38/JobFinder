@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="sq">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Posto një punë | JobFinder</title>
+    <link rel="stylesheet" href="../CSS/style.css">
 </head>
+
 <body>
     <header>
         <a href="index.html">JobFinder</a>
+        <button id="menuBtn" type="button">Menu</button>
         <nav>
             <ul>
                 <li><a href="index.html">Kreu</a></li>
                 <li><a href="jobs.html">Punët</a></li>
-                <li><a href="post-job.html">Posto punë</a></li>
+                <li><a href="post-job.html" class="active">Posto punë</a></li>
                 <li><a href="apply.html">Apliko</a></li>
             </ul>
         </nav>
@@ -20,7 +24,7 @@
 
     <main>
         <h1>Posto një vend pune</h1>
-        <form>
+        <form id="postForm">
             <div>
                 <label for="title">Titulli</label>
                 <input type="text" id="title" name="title" required minlength="3">
@@ -59,8 +63,7 @@
                 <label for="desc">Përshkrimi (min. 20 karaktere)</label>
                 <textarea id="desc" name="desc" rows="4" required minlength="20"></textarea>
             </div>
-            <button type="submit">Posto punën</button>
-            <p></p>
+            <button class="btn" type="submit">Posto punën</button>
         </form>
     </main>
 
@@ -68,4 +71,5 @@
         <p>&copy; 2026 JobFinder. Të gjitha të drejtat të rezervuara.</p>
     </footer>
 </body>
+
 </html>

@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detajet e punës | JobFinder</title>
+    <link rel="stylesheet" href="../CSS/style.css">
 </head>
 <body>
     <header>
         <a href="index.html">JobFinder</a>
+        <button id="menuBtn" type="button">Menu</button>
         <nav>
             <ul>
                 <li><a href="index.html">Kreu</a></li>
@@ -19,18 +21,21 @@
     </header>
 
     <main>
-        <article>
-            <h1>Duke ngarkuar...</h1>
-            <p></p>
-            <p></p>
-            <button type="button">Shfaq/Fshih kërkesat</button>
-            <ul></ul>
+        <article id="jobDetail">
+            <h1>Titulli i punës</h1>
+            <p class="meta">Kompania • Qyteti • Kontrata</p>
+            <p>Përshkrimi i pozitës së punë</p>
+            <button class="btn ghost" type="button">Shfaq/Fshih kërkesat</button>
+            <ul>
+                <li>Kërkesa e parë</li>
+                <li>Kërkesa e dytë</li>
+            </ul>
         </article>
 
-        <section>
-            <a href="apply.html">Apliko tani</a>
-            <button type="button">Ruaj punën</button>
-            <a href="jobs.html">Kthehu te lista</a>
+        <section id="actions">
+            <a href="apply.html" class="btn">Apliko tani</a>
+            <button class="btn ghost" type="button">Ruaj punën</button>
+            <a href="jobs.html" class="btn ghost">Kthehu te lista</a>
         </section>
     </main>
 

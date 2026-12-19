@@ -13,9 +13,10 @@
         <a href="index.html">JobFinder</a>
         <button id="menuBtn" type="button">Menu</button>
         <nav>
-            <ul>
+            <ul id="menu">
                 <li><a href="index.html">Kreu</a></li>
                 <li><a href="jobs.html">Punët</a></li>
+                <li><a href="job-details.html">Detajet</a></li>
                 <li><a href="post-job.html">Posto punë</a></li>
                 <li><a href="apply.html" class="active">Apliko</a></li>
             </ul>
@@ -24,6 +25,8 @@
 
     <main>
         <h1>Apliko për punë</h1>
+        <p id="jobName"></p>
+
         <form id="applyForm">
             <div>
                 <label for="name">Emri dhe mbiemri</label>
@@ -46,6 +49,7 @@
                 <textarea id="msg" name="msg" rows="5" required minlength="30"></textarea>
             </div>
             <button class="btn" type="submit">Dërgo aplikimin</button>
+            <p id="formMessage"></p>
         </form>
 
         <h2>Aplikimet e mia</h2>
@@ -57,12 +61,16 @@
                     <th>Email</th>
                 </tr>
             </thead>
+            <tbody id="appsBody"></tbody>
         </table>
     </main>
 
     <footer>
         <p>&copy; 2026 JobFinder. Të gjitha të drejtat të rezervuara.</p>
     </footer>
+    
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../JS/script.js"></script>
 </body>
 
 </html>

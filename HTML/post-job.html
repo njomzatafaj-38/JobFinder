@@ -11,9 +11,10 @@
         <a href="index.html">JobFinder</a>
         <button id="menuBtn" type="button">Menu</button>
         <nav>
-            <ul>
+            <ul id="menu">
                 <li><a href="index.html">Kreu</a></li>
                 <li><a href="jobs.html">Punët</a></li>
+                <li><a href="job-details.html">Detajet</a></li>
                 <li><a href="post-job.html" class="active">Posto punë</a></li>
                 <li><a href="apply.html">Apliko</a></li>
             </ul>
@@ -43,6 +44,21 @@
                     <option value="Marketing">Marketing</option>
                     <option value="Financë">Financë</option>
                     <option value="Shitje">Shitje</option>
+                    <option value="Dizajn">Dizajn</option>
+                    <option value="Kontabilitet">Kontabilitet</option>
+                    <option value="Inxhinieri">Inxhinieri</option>
+                    <option value="Shëndetësi">Shëndetësi</option>
+                    <option value="Arsim">Arsim</option>
+                    <option value="Gastronomi & Hoteleri">Gastronomi & Hoteleri</option>
+                    <option value="Ndërtimtari">Ndërtimtari</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Burime Njerëzore (HR)">Burime Njerëzore (HR)</option>
+                    <option value="Juridik">Juridik</option>
+                    <option value="Arkitekturë">Arkitekturë</option>
+                    <option value="Administratë">Administratë</option>
+                    <option value="Prodhim">Prodhim</option>
+                    <option value="Siguri">Siguri</option>
+                    <option value="Të tjera">Të tjera</option>
                 </select>
             </div>
             <div>
@@ -62,11 +78,15 @@
                 <textarea id="desc" name="desc" rows="4" required minlength="20"></textarea>
             </div>
             <button class="btn" type="submit">Posto punën</button>
+            <p id="formMessage"></p>
         </form>
     </main>
 
     <footer>
         <p>&copy; 2026 JobFinder. Të gjitha të drejtat të rezervuara.</p>
     </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../JS/script.js"></script>
 </body>
 </html>

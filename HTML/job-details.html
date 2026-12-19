@@ -11,9 +11,10 @@
         <a href="index.html">JobFinder</a>
         <button id="menuBtn" type="button">Menu</button>
         <nav>
-            <ul>
+            <ul id="menu">
                 <li><a href="index.html">Kreu</a></li>
                 <li><a href="jobs.html">Punët</a></li>
+                <li><a href="job-details.html" class="active">Detajet</a></li>
                 <li><a href="post-job.html">Posto punë</a></li>
                 <li><a href="apply.html">Apliko</a></li>
             </ul>
@@ -22,19 +23,17 @@
 
     <main>
         <article id="jobDetail">
-            <h1>Titulli i punës</h1>
-            <p class="meta">Kompania • Qyteti • Kontrata</p>
-            <p>Përshkrimi i pozitës së punë</p>
-            <button class="btn ghost" type="button">Shfaq/Fshih kërkesat</button>
-            <ul>
-                <li>Kërkesa e parë</li>
-                <li>Kërkesa e dytë</li>
+            <h1 id="jobTitle">Titulli i punës</h1>
+            <p id="jobMeta" class="meta">Kompania • Qyteti • Kontrata</p>
+            <p id="jobDesc">Përshkrimi i pozitës së punë</p>
+            <button id="toggleReq" class="btn ghost" type="button">Shfaq/Fshih kërkesat</button>
+            <ul id="reqList">
             </ul>
         </article>
 
         <section id="actions">
             <a href="apply.html" class="btn">Apliko tani</a>
-            <button class="btn ghost" type="button">Ruaj punën</button>
+            <button id="saveBtn" class="btn ghost" type="button">Ruaj punën</button>
             <a href="jobs.html" class="btn ghost">Kthehu te lista</a>
         </section>
     </main>
@@ -42,5 +41,7 @@
     <footer>
         <p>&copy; 2026 JobFinder. Të gjitha të drejtat të rezervuara.</p>
     </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../JS/script.js"></script>
 </body>
 </html>

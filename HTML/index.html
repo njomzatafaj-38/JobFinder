@@ -13,9 +13,10 @@
     <a href="index.html">JobFinder</a>
     <button id="menuBtn" type="button">Menu</button>
     <nav>
-      <ul>
+      <ul id="menu">
         <li><a href="index.html" class="active">Kreu</a></li>
         <li><a href="jobs.html">Punët</a></li>
+        <li><a href="job-details.html">Detajet</a></li>
         <li><a href="post-job.html">Posto punë</a></li>
         <li><a href="apply.html">Apliko</a></li>
       </ul>
@@ -33,14 +34,20 @@
     </section>
 
     <section id="stats">
-      <div><strong>0</strong><span>vende pune</span></div>
-      <div><strong>0</strong><span>kompani</span></div>
-      <div><strong>0</strong><span>qytete</span></div>
+      <div>
+        <strong id="statJobs">0</strong><span>Vende pune</span>
+      </div>
+      <div>
+        <strong id="statCompanies">0</strong><span>Kompani</span>
+      </div>
+      <div>
+        <strong id="statCities">0</strong><span>Qytete</span>
+      </div>
     </section>
 
     <section>
       <h2>Punët e fundit</h2>
-      <div class="grid"></div>
+      <div id="latestJobs" class="grid"></div>
     </section>
 
     <section>
@@ -56,6 +63,9 @@
   <footer>
     <p>&copy; 2026 JobFinder. Të gjitha të drejtat të rezervuara.</p>
   </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../JS/script.js"></script>
 </body>
 
 </html>

@@ -196,3 +196,102 @@ for (const job of JOBS) {
 for (const job of mine) {
   jobs.push(job);
 }let saved = JSON.parse(localStorage.getItem("saved")) || [];
+//Funksionet
+
+function createCard(job) {
+  const card = document.createElement("article");
+  card.className = "job";
+
+  const title = document.createElement("h3");
+  title.textContent = job.title;
+
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  meta.textContent = `${job.company} · ${job.city} · ${job.posted}`;
+
+  const catTag = document.createElement("span");
+  catTag.className = "tag";
+  catTag.textContent = job.category;
+
+  const typeTag = document.createElement("span");
+  typeTag.className = "tag";
+  typeTag.textContent = job.type;
+
+  const payTag = document.createElement("span");
+  payTag.className = "tag";
+  payTag.textContent = `${job.pay} €`;
+
+  const desc = document.createElement("p");
+  desc.textContent = job.desc;
+
+  const link = document.createElement("a");
+  link.href = "job-details.html";
+  link.className = "btn ghost";
+  link.textContent = "Shiko detajet";
+  link.addEventListener("click", function () {
+    localStorage.setItem("selectedJob", String(job.id));
+  });
+
+  card.append(title, meta, catTag, typeTag, payTag, desc, link);
+  return card;
+}
+
+function showJobs(selector, list) {
+  const container = document.querySelector(selector);
+  if (!container) return;
+
+  container.innerHTML = "";
+  if (list.length === 0) {
+    container.textContent = "Asnjë punë për t'u shfaqur.";
+    return;
+  }
+
+  for (const job of list) {
+    container.appendChild(createCard(job));
+  }
+}
+
+function uniqueValues(key) {
+  const values = [];
+  for (const job of jobs) {
+    if (!values.includes(job[key])) {
+      values.push(job[key]);
+    }
+  }
+  return values;
+}
+
+function fillSelect(select, values) {
+  if (!select) return;
+  for (const value of values) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    select.appendChild(option);
+  }
+}
+
+function showMessage(text, success) {
+  const message = document.querySelector("#formMessage");
+  if (!message) return;
+
+  message.textContent = text;
+  message.className = success ? "success" : "error";
+}
+
+function findSelectedJob() {
+  const rawId = localStorage.getItem("selectedJob");
+  if (!rawId) return undefined;
+  const id = Number(rawId);
+  return jobs.find(function (item) {
+    return item.id === id;
+  });
+}
+
+function nextJobId() {
+  let maxId = 0;
+  for (const job of jobs) {
+    if (job.id > maxId) maxId = job.id;
+  }
+  return maxId + 1;
+}

@@ -262,8 +262,13 @@ td {
 footer {
   text-align: center;
   padding: 24px;
-  color: #5b6b7a;
+  background-color: #12263a;
+  color: white;
   margin-top: 32px;
+}
+
+footer a {
+  color: white;
 }
 
 a:focus-visible,

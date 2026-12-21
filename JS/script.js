@@ -330,3 +330,59 @@ if ( document . querySelector ( "#latestJobs" )) {
  });
  }
  }
+if (document.querySelector("#jobList")) {
+  const citySelect = document.querySelector("#fcity");
+  const categorySelect = document.querySelector("#fcat");
+  const typeSelect = document.querySelector("#ftype");
+  const searchInput = document.querySelector("#fq");
+  const resultCount = document.querySelector("#resultCount");
+
+  fillSelect(citySelect, CITIES);
+  fillSelect(categorySelect, CATEGORIES);
+
+  const searchText = localStorage.getItem("searchText");
+  if (searchText && searchInput) {
+    searchInput.value = searchText;
+  }
+  localStorage.removeItem("searchText");
+
+  function renderJobs() {
+    const text = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const city = citySelect ? citySelect.value : "";
+    const category = categorySelect ? categorySelect.value : "";
+    const type = typeSelect ? typeSelect.value : "";
+
+    const list = jobs.filter(function (job) {
+      const found = (job.title + " " + job.company).toLowerCase().includes(text);
+      return (
+        found &&
+        (city === "" || job.city === city) &&
+        (category === "" || job.category === category) &&
+        (type === "" || job.type === type)
+      );
+    });
+
+    if (resultCount) {
+      resultCount.textContent = `${list.length} punë të gjetura.`;
+    }
+
+    showJobs("#jobList", list);
+    showJobs(
+      "#savedList",
+      jobs.filter(function (job) {
+        return saved.includes(job.id);
+      })
+    );
+  }
+
+  const filters = document.querySelector("#filters");
+  if (filters) {
+    filters.addEventListener("input", renderJobs);
+    filters.addEventListener("change", renderJobs);
+    filters.addEventListener("submit", function (event) {
+      event.preventDefault();
+    });
+  }
+
+  renderJobs();
+}

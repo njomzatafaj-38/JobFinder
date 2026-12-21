@@ -295,3 +295,13 @@ function nextJobId() {
   }
   return maxId + 1;
 }
+
+const menuBtn = document.querySelector("#menuBtn");
+if (menuBtn) {
+  menuBtn.addEventListener("click", function () {
+    const menu = document.querySelector("#menu");
+    if (menu) {
+      menu.classList.toggle("open");
+    }
+  });
+}

@@ -305,3 +305,28 @@ if (menuBtn) {
     }
   });
 }
+if ( document . querySelector ( "#latestJobs" )) {
+  const statJobs = document. querySelector ( "#statJobs" );
+  const statCompanies = document. querySelector ( "#statCompanies" );
+  const statCities = document. querySelector ( "#statCities" );
+
+  if (statJobs) statJobs.textContent = jobs. length ;
+  if (statCompanies) statCompanies.textContent = uniqueValues ( "company" ). length ;
+  if (statCities) statCities.textContent = uniqueValues ( "city" ). length ;
+
+  showJobs ( "#latestJobs" , jobs . slice ( 0 , 3 ));
+
+  const heroSearch = document. querySelector ( "#heroSearch" );
+  if (heroSearch) {
+ heroSearch. addEventListener ( "submit" , function ( event ) {
+ event.preventDefault () ;
+      const qInput = document. querySelector ( "#q" );
+      const queryValue = qInput ? qInput.value. brave () : "" ;
+      if (queryValue === "" ) {
+        return ;
+ }
+ localStorage. setItem ( "searchText" , queryValue );
+ window.location.href = "jobs.html" ;
+ });
+ }
+ }

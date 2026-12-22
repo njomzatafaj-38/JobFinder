@@ -386,3 +386,57 @@ if (document.querySelector("#jobList")) {
 
   renderJobs();
 }
+//6. DETAJET E PUNËS (job-details.html)
+if (document.querySelector("#jobTitle")) {
+  const job = findSelectedJob();
+  const titleEl = document.querySelector("#jobTitle");
+
+  if (!job) {
+    titleEl.textContent = "Puna nuk u gjet.";
+  } else {
+    titleEl.textContent = job.title;
+
+    const metaEl = document.querySelector("#jobMeta");
+    if (metaEl) {
+      metaEl.textContent = `${job.company} · ${job.city} · ${job.category} · ${job.type} · ${job.pay} €`;
+    }
+
+    const descEl = document.querySelector("#jobDesc");
+    if (descEl) {
+      descEl.textContent = job.desc;
+    }
+
+    const reqList = document.querySelector("#reqList");
+    if (reqList) {
+      reqList.innerHTML = "";
+      for (const requirement of job.req) {
+        const item = document.createElement("li");
+        item.textContent = requirement;
+        reqList.appendChild(item);
+      }
+    }
+
+    const saveBtn = document.querySelector("#saveBtn");
+    function updateSaveButton() {
+      if (!saveBtn) return;
+      saveBtn.textContent = saved.includes(job.id)
+        ? "Hiq nga të ruajturat"
+        : "Ruaj punën";
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener("click", function () {
+        if (saved.includes(job.id)) {
+          saved = saved.filter(function (id) {
+            return id !== job.id;
+          });
+        } else {
+          saved.push(job.id);
+        }
+        localStorage.setItem("saved", JSON.stringify(saved));
+        updateSaveButton();
+      });
+      updateSaveButton();
+    }
+  }
+}

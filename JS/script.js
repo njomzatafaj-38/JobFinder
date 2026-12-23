@@ -305,3 +305,51 @@ if (menuBtn) {
     }
   });
 }
+if (document.querySelector("#postForm")) {
+  const form = document.querySelector("#postForm");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const title = document.querySelector("#title").value.trim();
+    const company = document.querySelector("#company").value.trim();
+    const city = document.querySelector("#city").value.trim();
+    const category = document.querySelector("#category").value;
+    const type = document.querySelector("#type").value;
+    const pay = Number(document.querySelector("#pay").value);
+    const desc = document.querySelector("#desc").value.trim();
+
+    if (title === "" || company === "" || city === "" || category === "" || desc === "") {
+      showMessage("Plotëso të gjitha fushat.", false);
+      return;
+    }
+    if (Number.isNaN(pay) || pay <= 0) {
+      showMessage("Paga duhet të jetë më e madhe se 0.", false);
+      return;
+    }
+    if (desc.length < 20) {
+      showMessage("Përshkrimi duhet të ketë së paku 20 karaktere.", false);
+      return;
+    }
+
+    const newJob = {
+      id: nextJobId(),
+      title: title,
+      company: company,
+      city: city,
+      category: category,
+      type: type,
+      pay: pay,
+      posted: "sot",
+      desc: desc,
+      req: ["Shih përshkrimin e punës"]
+    };
+
+    mine.push(newJob);
+    jobs.push(newJob);
+    localStorage.setItem("myJobs", JSON.stringify(mine));
+
+    showMessage("Puna u postua! Shikoje te faqja Punët.", true);
+    form.reset();
+  });
+}

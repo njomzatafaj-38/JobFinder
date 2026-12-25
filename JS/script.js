@@ -352,4 +352,138 @@ if (document.querySelector("#postForm")) {
     showMessage("Puna u postua! Shikoje te faqja Punët.", true);
     form.reset();
   });
+if ( document . querySelector ( "#latestJobs" )) {
+  const statJobs = document. querySelector ( "#statJobs" );
+  const statCompanies = document. querySelector ( "#statCompanies" );
+  const statCities = document. querySelector ( "#statCities" );
+
+  if (statJobs) statJobs.textContent = jobs. length ;
+  if (statCompanies) statCompanies.textContent = uniqueValues ( "company" ). length ;
+  if (statCities) statCities.textContent = uniqueValues ( "city" ). length ;
+
+  showJobs ( "#latestJobs" , jobs . slice ( 0 , 3 ));
+
+  const heroSearch = document. querySelector ( "#heroSearch" );
+  if (heroSearch) {
+ heroSearch. addEventListener ( "submit" , function ( event ) {
+ event.preventDefault () ;
+      const qInput = document. querySelector ( "#q" );
+      const queryValue = qInput ? qInput.value. brave () : "" ;
+      if (queryValue === "" ) {
+        return ;
+ }
+ localStorage. setItem ( "searchText" , queryValue );
+ window.location.href = "jobs.html" ;
+ });
+ }
+ }
+if (document.querySelector("#jobList")) {
+  const citySelect = document.querySelector("#fcity");
+  const categorySelect = document.querySelector("#fcat");
+  const typeSelect = document.querySelector("#ftype");
+  const searchInput = document.querySelector("#fq");
+  const resultCount = document.querySelector("#resultCount");
+
+  fillSelect(citySelect, CITIES);
+  fillSelect(categorySelect, CATEGORIES);
+
+  const searchText = localStorage.getItem("searchText");
+  if (searchText && searchInput) {
+    searchInput.value = searchText;
+  }
+  localStorage.removeItem("searchText");
+
+  function renderJobs() {
+    const text = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    const city = citySelect ? citySelect.value : "";
+    const category = categorySelect ? categorySelect.value : "";
+    const type = typeSelect ? typeSelect.value : "";
+
+    const list = jobs.filter(function (job) {
+      const found = (job.title + " " + job.company).toLowerCase().includes(text);
+      return (
+        found &&
+        (city === "" || job.city === city) &&
+        (category === "" || job.category === category) &&
+        (type === "" || job.type === type)
+      );
+    });
+
+    if (resultCount) {
+      resultCount.textContent = `${list.length} punë të gjetura.`;
+    }
+
+    showJobs("#jobList", list);
+    showJobs(
+      "#savedList",
+      jobs.filter(function (job) {
+        return saved.includes(job.id);
+      })
+    );
+  }
+
+  const filters = document.querySelector("#filters");
+  if (filters) {
+    filters.addEventListener("input", renderJobs);
+    filters.addEventListener("change", renderJobs);
+    filters.addEventListener("submit", function (event) {
+      event.preventDefault();
+    });
+  }
+
+  renderJobs();
+}
+//6. DETAJET E PUNËS (job-details.html)
+if (document.querySelector("#jobTitle")) {
+  const job = findSelectedJob();
+  const titleEl = document.querySelector("#jobTitle");
+
+  if (!job) {
+    titleEl.textContent = "Puna nuk u gjet.";
+  } else {
+    titleEl.textContent = job.title;
+
+    const metaEl = document.querySelector("#jobMeta");
+    if (metaEl) {
+      metaEl.textContent = `${job.company} · ${job.city} · ${job.category} · ${job.type} · ${job.pay} €`;
+    }
+
+    const descEl = document.querySelector("#jobDesc");
+    if (descEl) {
+      descEl.textContent = job.desc;
+    }
+
+    const reqList = document.querySelector("#reqList");
+    if (reqList) {
+      reqList.innerHTML = "";
+      for (const requirement of job.req) {
+        const item = document.createElement("li");
+        item.textContent = requirement;
+        reqList.appendChild(item);
+      }
+    }
+
+    const saveBtn = document.querySelector("#saveBtn");
+    function updateSaveButton() {
+      if (!saveBtn) return;
+      saveBtn.textContent = saved.includes(job.id)
+        ? "Hiq nga të ruajturat"
+        : "Ruaj punën";
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener("click", function () {
+        if (saved.includes(job.id)) {
+          saved = saved.filter(function (id) {
+            return id !== job.id;
+          });
+        } else {
+          saved.push(job.id);
+        }
+        localStorage.setItem("saved", JSON.stringify(saved));
+        updateSaveButton();
+      });
+      updateSaveButton();
+    }
+  }
 }

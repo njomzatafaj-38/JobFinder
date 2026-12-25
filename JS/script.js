@@ -562,3 +562,4 @@ if (document.querySelector("#applyForm")) {
 
   showApplications();
 }
+}

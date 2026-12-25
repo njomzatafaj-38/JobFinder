@@ -487,3 +487,78 @@ if (document.querySelector("#jobTitle")) {
     }
   }
 }
+// ==================== 7. APLIKIMI (apply.html) ====================
+if (document.querySelector("#applyForm")) {
+  const form = document.querySelector("#applyForm");
+  const tableBody = document.querySelector("#appsBody");
+  const jobNameEl = document.querySelector("#jobName");
+  const job = findSelectedJob();
+  let applications = JSON.parse(localStorage.getItem("applications")) || [];
+
+  if (jobNameEl) {
+    jobNameEl.textContent = !job
+      ? "Zgjidh një punë nga lista për të aplikuar."
+      : `Po aplikon për: ${job.title} (${job.company})`;
+  }
+
+  function showApplications() {
+    if (!tableBody) return;
+    tableBody.innerHTML = "";
+
+    for (const application of applications) {
+      const row = document.createElement("tr");
+      const values = [application.job, application.name, application.email];
+      for (const value of values) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      }
+      tableBody.appendChild(row);
+    }
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.querySelector("#name").value.trim();
+    const email = document.querySelector("#email").value.trim();
+    const phone = document.querySelector("#phone").value.trim();
+    const expRaw = document.querySelector("#exp").value.trim();
+    const exp = Number(expRaw);
+    const msg = document.querySelector("#msg").value.trim();
+
+    if (name === "" || email === "" || phone === "" || expRaw === "" || msg === "") {
+      showMessage("Plotëso të gjitha fushat.", false);
+      return;
+    }
+    if (phone.length < 8) {
+      showMessage("Numri i telefonit është shumë i shkurtër.", false);
+      return;
+    }
+    if (Number.isNaN(exp) || exp < 0 || exp > 40) {
+      showMessage("Përvoja duhet të jetë nga 0 deri në 40 vjet.", false);
+      return;
+    }
+    if (msg.length < 30) {
+      showMessage("Letra duhet të ketë së paku 30 karaktere.", false);
+      return;
+    }
+
+    const jobTitle = job ? job.title : "Aplikim i përgjithshëm";
+    applications.push({
+      job: jobTitle,
+      name: name,
+      email: email,
+      phone: phone,
+      exp: exp,
+      msg: msg
+    });
+    localStorage.setItem("applications", JSON.stringify(applications));
+
+    showMessage("Aplikimi u dërgua me sukses!", true);
+    form.reset();
+    showApplications();
+  });
+
+  showApplications();
+}

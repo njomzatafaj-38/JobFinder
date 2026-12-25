@@ -352,7 +352,8 @@ if (document.querySelector("#postForm")) {
     showMessage("Puna u postua! Shikoje te faqja Punët.", true);
     form.reset();
   });
-if ( document . querySelector ( "#latestJobs" )) {
+}
+if ( document.querySelector( "#latestJobs" )) {
   const statJobs = document. querySelector ( "#statJobs" );
   const statCompanies = document. querySelector ( "#statCompanies" );
   const statCities = document. querySelector ( "#statCities" );
@@ -368,7 +369,7 @@ if ( document . querySelector ( "#latestJobs" )) {
  heroSearch. addEventListener ( "submit" , function ( event ) {
  event.preventDefault () ;
       const qInput = document. querySelector ( "#q" );
-      const queryValue = qInput ? qInput.value. brave () : "" ;
+      const queryValue = qInput ? qInput.value.trim() : "" ;
       if (queryValue === "" ) {
         return ;
  }
@@ -561,5 +562,4 @@ if (document.querySelector("#applyForm")) {
   });
 
   showApplications();
-}
 }

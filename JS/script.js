@@ -563,3 +563,13 @@ if (document.querySelector("#applyForm")) {
 
   showApplications();
 }
+
+//  9. PJESA JQUERY
+$(function () {
+  if ($("#jobDetail").length && $("#jobTitle").text() !== "Puna nuk u gjet.") {
+    $("#jobDetail").hide().fadeIn(500);
+    $("#toggleReq").on("click", function () {
+      $("#reqList").slideToggle(250);
+    });
+  }
+});
